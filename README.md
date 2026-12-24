@@ -6,7 +6,7 @@ Customer intelligence and retention analytics for a UK online gift wholesaler. I
 
 Built with Python, DuckDB SQL, scikit-learn, Streamlit and Plotly on **real transactions** (UCI Online Retail II, 1.07M invoice lines, Dec 2009 – Dec 2011).
 
-**Live app:** _not yet deployed — see [Deploy](#deploy)._
+**Live app:** [Launch CustomerIQ](https://customeriq-pratiksha.streamlit.app/)
 
 ![Executive Overview](docs/screenshots/1_executive_overview.png)
 
