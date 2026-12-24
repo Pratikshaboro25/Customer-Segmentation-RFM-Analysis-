@@ -1,0 +1,3 @@
+cluster,customers,median_recency_days,median_orders,median_net_revenue,net_revenue,revenue_share,cluster_label
+0,3523,290.0,2.0,397.88,2070836.78,0.1265789912330153,"Lower-value, lapsed"
+1,2329,24.0,8.0,2751.48,14289198.64,0.8734210087669847,"Higher-value, active"

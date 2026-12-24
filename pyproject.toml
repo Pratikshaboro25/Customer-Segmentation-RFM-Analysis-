@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: retrains models on the committed data (about 15 s)"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 150
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
