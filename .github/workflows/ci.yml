@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main, customeriq]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt openpyxl==3.1.5 pytest==9.2.0 ruff==0.17.8
+      - name: Lint
+        run: ruff check .
+      - name: Tests (unit, leakage, output consistency, model reproducibility, dashboard pages)
+        run: python -m pytest

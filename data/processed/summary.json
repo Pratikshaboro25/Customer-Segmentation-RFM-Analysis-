@@ -1,0 +1,41 @@
+{
+  "source_rows": 1067371,
+  "kept_lines": 794165,
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00",
+  "kpis": {
+    "customers": 5852,
+    "gross_revenue": 17068582.72,
+    "returns": 709953.4299999999,
+    "net_revenue": 16358629.29,
+    "orders": 36594,
+    "aov": 466.43118325408534,
+    "repeat_rate": 0.7235133287764867,
+    "return_rate": 0.04159416406425571
+  },
+  "customers_net_revenue_le_0": 20,
+  "countries": 41,
+  "kmeans": {
+    "k": 2,
+    "silhouette": 0.4356000259132232,
+    "stability_ari": 1.0,
+    "pca_explained": [
+      0.7560590952307014,
+      0.18959838030532145
+    ],
+    "segment_cluster_ari": 0.21822023208417352
+  },
+  "model": {
+    "selected": "Random Forest",
+    "threshold": 0.3659252849444439,
+    "scored_customers": 4261,
+    "flagged_customers": 3075
+  },
+  "observed_365d_revenue": {
+    "eligible_customers": 4285,
+    "median": 834.3800000000001,
+    "mean": 2208.6085857642943
+  },
+  "risk_weighted_revenue_total": 1700688.59,
+  "seed": 42
+}
