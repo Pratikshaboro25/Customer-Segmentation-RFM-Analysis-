@@ -1,5 +1,7 @@
 # CustomerIQ
 
+**Built by [Pratiksha Boro](https://github.com/Pratikshaboro25)**
+
 Customer intelligence and retention analytics for a UK online gift wholesaler. It covers who the customers are, which ones drive revenue, how well they come back, and who is likely to go quiet next. It also lets you test whether a retention campaign could pay back.
 
 Built with Python, DuckDB SQL, scikit-learn, Streamlit and Plotly on **real transactions** (UCI Online Retail II, 1.07M invoice lines, Dec 2009 – Dec 2011).
@@ -39,10 +41,6 @@ All figures are computed by the pipeline (`data/processed/summary.json`, `notebo
 - **K-Means supports two natural groups, not eight.** The silhouette score peaks at k = 2 (0.436): higher-value active customers (40% of customers, 87% of revenue) vs lower-value lapsed ones. The finer RFM segments are useful business cuts on a continuum, not natural clusters.
 - **The inactivity model beats a recency rule, modestly.** On the held-out test period the Random Forest reaches Average Precision (AP) 0.731 vs 0.679 for recency alone (positive rate 0.505), with ROC-AUC 0.766. Contacting the riskiest 10% of customers gives 80% precision vs 50% for random targeting.
 
-## Correction to the previous version of this repo
-
-The earlier analysis listed customer **12346** as a "£77.5K At Risk win-back candidate". In the source data, that customer's £77,184 order (invoice 541431) was cancelled 16 minutes later (C541433). The earlier cleaning dropped cancellation rows but kept the original order, which inflated spend. With returns netted, 12346's net revenue is **£169**. The previous README also mixed £ and $ and counted postage and manual adjustments as revenue. All three are fixed here.
-
 ## Data
 
 - **Source:** [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), UCI Machine Learning Repository. Chen, D. (2012). DOI [10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D).
@@ -67,6 +65,8 @@ Each of the 1,067,371 rows gets exactly one status, assigned in this order (`sql
 | Invalid quantity (≤ 0, not a cancellation) | 0 | Dropped (rule kept; earlier rules already catch these rows) |
 | Return (cancellation invoice) | 17,586 | Kept as negative value and netted against the customer's purchases |
 | Sale | 776,579 | Kept |
+
+For example, a £77,184 order from customer 12346 was cancelled 16 minutes later. Netting cancellations avoids overstating that customer's lifetime spend (£169).
 
 £1,406 of returns belong to 23 IDs with no purchase in the data. They count in invoice-level net revenue but cannot be attached to a customer; a test checks this reconciliation exactly.
 
@@ -235,6 +235,5 @@ sql/                 DuckDB SQL
 data/processed/      derived tables used by the app
 notebooks/           executed walkthrough of the results
 tests/               pytest suite
-scripts/             screenshot capture
 docs/screenshots/    dashboard screenshots
 ```
